@@ -1,13 +1,15 @@
 
 
+
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-// Domaine canonique : sans www
+// Domaine canonique officiel : sans www
 const BASE_URL = "https://referenciaseo.com";
 
 const SUPPORTED_LANGS = ["fr", "en", "es", "de"];
 
+// Métadonnées des pages françaises
 const SEO_PAGES = {
     "/fr/free-analyzer": {
         title: "Analyse de mots-clés gratuite | Outil SEO ReferenciaSEO",
@@ -46,6 +48,34 @@ const SEO_PAGES = {
     }
 };
 
+// Métadonnées par défaut selon la langue
+const DEFAULT_SEO = {
+    fr: {
+        title: "ReferenciaSEO | Outil SEO et annuaire professionnel",
+        description:
+            "Analysez vos mots-clés et développez la visibilité de votre entreprise avec ReferenciaSEO."
+    },
+
+    en: {
+        title: "ReferenciaSEO | SEO Tools and Business Directory",
+        description:
+            "Analyze keywords, discover SEO opportunities and improve your business visibility online with ReferenciaSEO."
+    },
+
+    es: {
+        title: "ReferenciaSEO | Herramientas SEO y directorio empresarial",
+        description:
+            "Analiza palabras clave y mejora la visibilidad online de tu empresa con ReferenciaSEO."
+    },
+
+    de: {
+        title: "ReferenciaSEO | SEO-Tools und Firmenverzeichnis",
+        description:
+            "Analysieren Sie Keywords und verbessern Sie die Online-Sichtbarkeit Ihres Unternehmens mit ReferenciaSEO."
+    }
+};
+
+// Création ou mise à jour des balises Meta
 function setMeta(name, content, property = false) {
     const attribute = property ? "property" : "name";
 
@@ -62,6 +92,7 @@ function setMeta(name, content, property = false) {
     element.setAttribute("content", content);
 }
 
+// Gestion de l'URL canonique
 function setCanonical(url) {
     let canonical = document.head.querySelector(
         'link[rel="canonical"]'
@@ -76,6 +107,7 @@ function setCanonical(url) {
     canonical.href = url;
 }
 
+// Nom d'entreprise depuis le slug
 function getBusinessName(slug) {
     try {
         return decodeURIComponent(slug)
@@ -90,28 +122,37 @@ export default function SEOManager() {
     const location = useLocation();
 
     useEffect(() => {
+
+        // Nettoyage du chemin
         const pathname =
             location.pathname.replace(/\/+$/, "") || "/";
 
-        // La page d'accueil est gérée exclusivement par Helmet
-        // dans Home.jsx : ne pas modifier ses balises ici.
+        // Détection de la langue
+        const lang = pathname.split("/")[1];
+
+        const currentLang = SUPPORTED_LANGS.includes(lang)
+            ? lang
+            : "fr";
+
+        document.documentElement.lang = currentLang;
+
+        // URL canonique sans paramètres de tracking
+        const canonicalUrl = `${BASE_URL}${pathname}`;
+
+        // Page d'accueil : métadonnées gérées par Home.jsx
         const isHomePage = /^\/(fr|en|es|de)$/.test(pathname);
 
         if (isHomePage) {
             return;
         }
 
-        const lang = pathname.split("/")[1];
-
-        document.documentElement.lang =
-            SUPPORTED_LANGS.includes(lang) ? lang : "fr";
-
-        // Pages privées : ne pas indexer
+        // Pages privées : aucune indexation
         const isPrivatePage =
             /\/(login|register)(\/|$)/.test(pathname) ||
             /\/dashboard(\/|$)/.test(pathname);
 
         if (isPrivatePage) {
+
             document.title = "Espace membre | ReferenciaSEO";
 
             setMeta(
@@ -121,17 +162,21 @@ export default function SEOManager() {
 
             setMeta("robots", "noindex, follow");
 
+            setCanonical(canonicalUrl);
+
             return;
         }
 
         let seo = SEO_PAGES[pathname];
 
         // Fiches individuelles de l'annuaire
-        if (
-            !seo &&
-            /^\/fr\/annuaire\/[^/]+$/.test(pathname)
-        ) {
+        const isBusinessPage =
+            /^\/(fr|en|es|de)\/annuaire\/[^/]+$/.test(pathname);
+
+        if (!seo && isBusinessPage) {
+
             const slug = pathname.split("/").pop();
+
             const businessName = getBusinessName(slug);
 
             seo = {
@@ -143,11 +188,7 @@ export default function SEOManager() {
 
         // Métadonnées par défaut
         if (!seo) {
-            seo = {
-                title: "ReferenciaSEO | Outil SEO et annuaire professionnel",
-                description:
-                    "Analysez vos mots-clés et développez la visibilité de votre entreprise avec ReferenciaSEO."
-            };
+            seo = DEFAULT_SEO[currentLang];
         }
 
         // Titre et description
@@ -160,14 +201,28 @@ export default function SEOManager() {
 
         // Open Graph
         setMeta("og:title", seo.title, true);
-        setMeta("og:description", seo.description, true);
+
+        setMeta(
+            "og:description",
+            seo.description,
+            true
+        );
+
         setMeta("og:type", "website", true);
-        setMeta("og:site_name", "ReferenciaSEO", true);
 
-        // URL canonique
-        const canonicalUrl = `${BASE_URL}${pathname}`;
+        setMeta(
+            "og:site_name",
+            "ReferenciaSEO",
+            true
+        );
 
-        setMeta("og:url", canonicalUrl, true);
+        setMeta(
+            "og:url",
+            canonicalUrl,
+            true
+        );
+
+        // Canonique définitive
         setCanonical(canonicalUrl);
 
     }, [location.pathname]);
