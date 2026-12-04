@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { analyzeKeywordFree } from "../services/api";
@@ -156,9 +155,9 @@ export default function FreeAnalyzer() {
                             leading-tight
                         "
                     >
-                        Développez la visibilité de votre entreprise
+                        Offrez une vitrine professionnelle à votre entreprise
                         <br />
-                        simplement sur Google
+                        avec Referencia SEO
                     </h1>
 
                     <p
@@ -170,7 +169,7 @@ export default function FreeAnalyzer() {
                             mb-10
                         "
                     >
-                        Vous êtes artisan, commerçant, indépendant ou dirigeant ? Présentez votre activité avec une fiche métier et découvrez des outils simples pour renforcer votre présence en ligne. Aucune compétence informatique n'est nécessaire.
+                        Vous êtes artisan, commerçant ou indépendant ? Présentez votre entreprise dans notre annuaire professionnel grâce à une fiche métier, et découvrez des outils simples pour travailler votre visibilité en ligne. Pas besoin d'être un expert en informatique.
                     </p>
 
                     <div
@@ -185,7 +184,9 @@ export default function FreeAnalyzer() {
                         <button
                             type="button"
                             onClick={() =>
-                                navigate(`/${lang}/register`)
+                                document
+                                    .getElementById("fiche-metier")
+                                    ?.scrollIntoView({ behavior: "smooth" })
                             }
                             className="
                                 bg-white
@@ -199,7 +200,7 @@ export default function FreeAnalyzer() {
                                 transition
                             "
                         >
-                            🚀 Découvrir l'analyseur SEO
+                            🏢 Découvrir la fiche métier
                         </button>
 
                         <button
@@ -225,7 +226,7 @@ export default function FreeAnalyzer() {
                     </div>
 
                     <p className="mt-6 text-indigo-200">
-                        Une inscription simple pour commencer à présenter votre activité
+                        Inscription gratuite • Fiche métier et outils avancés avec PRO
                     </p>
 
                 </div>
@@ -240,11 +241,11 @@ export default function FreeAnalyzer() {
                         <div className="text-5xl mb-3">🔎</div>
 
                         <h3 className="text-2xl font-black">
-                            Visibilité en ligne
+                            Votre vitrine professionnelle
                         </h3>
 
                         <p className="text-gray-500 mt-2">
-                            Des outils pour accompagner le développement de votre présence sur Google
+                            Présentez votre entreprise et vos services dans l'annuaire professionnel avec PRO
                         </p>
                     </div>
 
@@ -256,7 +257,7 @@ export default function FreeAnalyzer() {
                         </h3>
 
                         <p className="text-gray-500 mt-2">
-                            Présentez votre entreprise, vos services et votre savoir-faire
+                            Une page dédiée pour présenter votre activité, vos prestations et vos coordonnées
                         </p>
                     </div>
 
@@ -593,7 +594,7 @@ export default function FreeAnalyzer() {
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Créez une fiche métier pour présenter votre entreprise, vos prestations, vos coordonnées et votre savoir-faire aux personnes qui recherchent vos services.
+                                Avec la formule PRO, publiez une fiche métier dans l'annuaire professionnel pour présenter votre entreprise, vos prestations, vos coordonnées et votre savoir-faire.
                             </p>
 
                         </div>
@@ -701,7 +702,7 @@ export default function FreeAnalyzer() {
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Votre fiche métier permet de présenter votre entreprise, vos services et vos coordonnées afin que les internautes puissent mieux découvrir votre activité.
+                                La fiche métier est incluse dans la formule PRO. Elle vous permet de présenter votre entreprise, vos services et vos coordonnées dans l'annuaire professionnel Referencia SEO.
                             </p>
 
                         </article>
@@ -744,11 +745,11 @@ export default function FreeAnalyzer() {
                     <div className="text-center mb-14">
 
                         <h2 className="text-4xl md:text-5xl font-black mb-4">
-                            Choisissez la formule adaptée à votre entreprise
+                            Commencez gratuitement. Développez votre présence avec PRO.
                         </h2>
 
                         <p className="text-gray-500 text-lg">
-                            Commencez gratuitement, puis accédez à davantage de fonctionnalités avec PRO.
+                            Créez votre compte gratuitement, puis choisissez PRO pour publier votre fiche métier et accéder aux outils SEO avancés.
                         </p>
 
                     </div>
@@ -771,6 +772,7 @@ export default function FreeAnalyzer() {
                         </div>
 
                         <div
+                            id="fiche-metier"
                             className="
                                 bg-gradient-to-r
                                 from-indigo-600
@@ -781,14 +783,22 @@ export default function FreeAnalyzer() {
                             "
                         >
 
-                            <h3 className="text-3xl font-black mb-6">
+                            <h3 className="text-3xl font-black mb-3">
                                 PRO
                             </h3>
+
+                            <p className="mb-3 text-indigo-100">
+                                Votre fiche métier dans l'annuaire professionnel, avec des outils pour travailler votre visibilité.
+                            </p>
+
+                            <p className="text-3xl font-black mb-6">
+                                19 € <span className="text-base font-medium text-indigo-100">/ mois</span>
+                            </p>
 
                             <ul className="space-y-4">
                                 <li>✅ Jusqu'à 120 analyses SEO par mois</li>
                                 <li>✅ Historique complet et tableau de bord</li>
-                                <li>✅ Fiche métier dans l'annuaire professionnel</li>
+                                <li>✅ Publication de votre fiche métier dans l'annuaire professionnel</li>
                                 <li>✅ Outils SEO avancés</li>
                                 <li>✅ Fonctionnalités IA SEO</li>
                             </ul>
@@ -808,7 +818,7 @@ export default function FreeAnalyzer() {
                                     font-bold
                                 "
                             >
-                                Créer mon compte
+                                Découvrir PRO
                             </button>
 
                         </div>
@@ -835,11 +845,11 @@ export default function FreeAnalyzer() {
                 <div className="max-w-5xl mx-auto text-center">
 
                     <h2 className="text-4xl md:text-5xl font-black mb-6">
-                        Et si vous donniez plus de visibilité à votre entreprise ?
+                        Votre entreprise mérite sa vitrine professionnelle
                     </h2>
 
                     <p className="text-xl mb-10 text-indigo-100">
-                        Rejoignez Referencia SEO en quelques instants. Créez votre compte et commencez à présenter votre activité en ligne, sans compétences techniques.
+                        Créez gratuitement votre compte, découvrez la plateforme et choisissez PRO lorsque vous souhaitez publier votre fiche métier dans notre annuaire professionnel.
                     </p>
 
                     <div
