@@ -100,7 +100,7 @@ export default function FreeAnalyzer() {
                 updateUsedCount(FREE_LIMIT);
 
                 setError(
-                    "Vous avez atteint la limite de 5 analyses gratuites. Créez un compte pour débloquer votre dashboard et continuer."
+                    "Vous avez atteint la limite de 5 analyses gratuites. Créez un compte pour accéder à votre espace personnel et continuer."
                 );
             } else {
                 setError(
@@ -144,7 +144,7 @@ export default function FreeAnalyzer() {
                             font-semibold
                         "
                     >
-                        ✨ 5 analyses SEO gratuites sans inscription
+                        ✨ Commencez gratuitement en quelques instants
                     </div>
 
                     <h1
@@ -156,9 +156,9 @@ export default function FreeAnalyzer() {
                             leading-tight
                         "
                     >
-                        Analyse de mots-clés gratuite :
+                        Développez la visibilité de votre entreprise
                         <br />
-                        découvrez leur potentiel SEO
+                        simplement sur Google
                     </h1>
 
                     <p
@@ -170,11 +170,7 @@ export default function FreeAnalyzer() {
                             mb-10
                         "
                     >
-                        Analysez gratuitement vos mots-clés,
-                        découvrez leur volume de recherche,
-                        étudiez la concurrence et identifiez
-                        des opportunités pour améliorer votre
-                        référencement sur Google.
+                        Vous êtes artisan, commerçant, indépendant ou dirigeant ? Présentez votre activité avec une fiche métier et découvrez des outils simples pour renforcer votre présence en ligne. Aucune compétence informatique n'est nécessaire.
                     </p>
 
                     <div
@@ -189,11 +185,7 @@ export default function FreeAnalyzer() {
                         <button
                             type="button"
                             onClick={() =>
-                                document
-                                    .getElementById("analyzer")
-                                    ?.scrollIntoView({
-                                        behavior: "smooth"
-                                    })
+                                navigate(`/${lang}/register`)
                             }
                             className="
                                 bg-white
@@ -207,7 +199,7 @@ export default function FreeAnalyzer() {
                                 transition
                             "
                         >
-                            🚀 Analyser gratuitement
+                            🚀 Découvrir l'analyseur SEO
                         </button>
 
                         <button
@@ -228,12 +220,12 @@ export default function FreeAnalyzer() {
                                 transition
                             "
                         >
-                            Créer un compte
+                            Créer mon compte gratuitement
                         </button>
                     </div>
 
                     <p className="mt-6 text-indigo-200">
-                        🎁 5 analyses SEO gratuites pour commencer
+                        Une inscription simple pour commencer à présenter votre activité
                     </p>
 
                 </div>
@@ -248,11 +240,11 @@ export default function FreeAnalyzer() {
                         <div className="text-5xl mb-3">🔎</div>
 
                         <h3 className="text-2xl font-black">
-                            Analyse SEO
+                            Visibilité en ligne
                         </h3>
 
                         <p className="text-gray-500 mt-2">
-                            Étudiez vos mots-clés et leur potentiel
+                            Des outils pour accompagner le développement de votre présence sur Google
                         </p>
                     </div>
 
@@ -260,11 +252,11 @@ export default function FreeAnalyzer() {
                         <div className="text-5xl mb-3">📊</div>
 
                         <h3 className="text-2xl font-black">
-                            Indicateurs SEO
+                            Fiche métier
                         </h3>
 
                         <p className="text-gray-500 mt-2">
-                            Consultez les données disponibles sur vos recherches
+                            Présentez votre entreprise, vos services et votre savoir-faire
                         </p>
                     </div>
 
@@ -272,11 +264,11 @@ export default function FreeAnalyzer() {
                         <div className="text-5xl mb-3">🎁</div>
 
                         <h3 className="text-2xl font-black">
-                            5 analyses gratuites
+                            Démarrage simple
                         </h3>
 
                         <p className="text-gray-500 mt-2">
-                            Commencez sans inscription
+                            Créez votre compte et découvrez votre espace personnel
                         </p>
                     </div>
 
@@ -302,12 +294,11 @@ export default function FreeAnalyzer() {
                 >
 
                     <h2 className="text-3xl font-black text-center mb-3">
-                        🔍 Analysez gratuitement votre mot-clé
+                        Vous souhaitez aussi découvrir le potentiel de votre référencement ?
                     </h2>
 
                     <p className="text-center text-gray-500 mb-8">
-                        Saisissez un mot-clé et découvrez les
-                        indicateurs SEO disponibles pour votre recherche.
+                        L'analyseur SEO est à votre disposition si vous souhaitez approfondir un sujet. Vous pouvez simplement saisir une activité ou un service pour consulter les données disponibles.
                     </p>
 
                     <form onSubmit={handleAnalyze}>
@@ -318,7 +309,7 @@ export default function FreeAnalyzer() {
                                 htmlFor="keyword-input"
                                 className="sr-only"
                             >
-                                Mot-clé à analyser
+                                Votre activité ou votre mot-clé
                             </label>
 
                             <input
@@ -328,7 +319,7 @@ export default function FreeAnalyzer() {
                                 onChange={(e) =>
                                     setKeyword(e.target.value)
                                 }
-                                placeholder="Ex : plombier Paris"
+                                placeholder="Ex. : plombier à Paris"
                                 maxLength={150}
                                 disabled={loading}
                                 className="
@@ -377,7 +368,7 @@ export default function FreeAnalyzer() {
                     <div className="mb-6">
 
                         <div className="flex justify-between text-sm mb-2">
-                            <span>Analyses gratuites</span>
+                            <span>Essais gratuits</span>
 
                             <span className="font-bold">
                                 {used}/{FREE_LIMIT}
@@ -406,7 +397,7 @@ export default function FreeAnalyzer() {
 
                         <p className="text-sm text-gray-500 mt-3">
                             {remaining > 0
-                                ? `Il vous reste ${remaining} analyse(s) gratuite(s).`
+                                ? `Il vous reste ${remaining} analyse(s) gratuite(s) pour découvrir l'outil.`
                                 : "Vos 5 analyses gratuites ont été utilisées."
                             }
                         </p>
@@ -452,13 +443,11 @@ export default function FreeAnalyzer() {
 
                             <div>
                                 <h3 className="font-bold text-indigo-700 mb-1">
-                                    Débloquez votre dashboard
+                                    Continuez avec votre espace personnel
                                 </h3>
 
                                 <p className="text-sm text-indigo-600">
-                                    Créez un compte gratuit pour accéder
-                                    au dashboard, conserver votre historique
-                                    et découvrir les fonctionnalités de l'application.
+                                    Inscrivez-vous gratuitement pour accéder à votre espace personnel et découvrir les solutions proposées par Referencia SEO pour votre entreprise.
                                 </p>
                             </div>
 
@@ -586,14 +575,11 @@ export default function FreeAnalyzer() {
                         </span>
 
                         <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6">
-                            Pourquoi analyser les mots-clés de votre site ?
+                            Une présence en ligne plus simple pour votre entreprise
                         </h2>
 
                         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                            Une bonne stratégie de référencement naturel
-                            commence par le choix des bons mots-clés.
-                            Comprendre les recherches des internautes permet
-                            de créer des contenus mieux adaptés à leurs besoins.
+                            Vous n'avez pas besoin de connaître le référencement ou de maîtriser l'informatique pour commencer. Referencia SEO vous aide à présenter votre activité et à découvrir des solutions pour développer votre visibilité.
                         </p>
 
                     </div>
@@ -603,16 +589,11 @@ export default function FreeAnalyzer() {
                         <div className="bg-gray-50 rounded-3xl p-8">
 
                             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                                🔎 Trouver les bons mots-clés
+                                🏢 Présentez votre activité
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                L'analyse de mots-clés aide à identifier
-                                les expressions utilisées par les internautes
-                                lorsqu'ils recherchent un produit, un service
-                                ou une information. Ces expressions peuvent
-                                ensuite guider la création de vos pages et
-                                de vos contenus.
+                                Créez une fiche métier pour présenter votre entreprise, vos prestations, vos coordonnées et votre savoir-faire aux personnes qui recherchent vos services.
                             </p>
 
                         </div>
@@ -620,15 +601,11 @@ export default function FreeAnalyzer() {
                         <div className="bg-gray-50 rounded-3xl p-8">
 
                             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                                📊 Comprendre le volume de recherche
+                                📍 Développez votre présence locale
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Le volume de recherche donne une indication
-                                sur la fréquence à laquelle un mot-clé est
-                                recherché. Il aide à comparer différentes
-                                expressions et à identifier des sujets
-                                intéressants pour votre activité.
+                                Mettez en avant votre activité et facilitez sa découverte par les internautes qui recherchent un professionnel dans votre domaine.
                             </p>
 
                         </div>
@@ -636,15 +613,11 @@ export default function FreeAnalyzer() {
                         <div className="bg-gray-50 rounded-3xl p-8">
 
                             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                                ⚔️ Étudier la concurrence
+                                ✨ Une utilisation accessible
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Examiner la concurrence permet de mieux
-                                comprendre les difficultés potentielles
-                                pour se positionner sur une expression.
-                                Vous pouvez ainsi rechercher des mots-clés
-                                plus adaptés à votre stratégie.
+                                Une interface pensée pour vous accompagner. Pas besoin d'être un spécialiste du numérique : commencez par créer votre compte et renseigner les informations de votre entreprise.
                             </p>
 
                         </div>
@@ -652,15 +625,11 @@ export default function FreeAnalyzer() {
                         <div className="bg-gray-50 rounded-3xl p-8">
 
                             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                                🚀 Développer votre visibilité Google
+                                📈 Des outils pour aller plus loin
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                En sélectionnant des expressions pertinentes
-                                et en créant des contenus utiles, vous pouvez
-                                améliorer la cohérence de votre site et
-                                développer progressivement sa visibilité
-                                dans les résultats de recherche.
+                                Retrouvez des fonctionnalités d'analyse SEO et des outils complémentaires pour mieux comprendre et travailler votre présence sur Google, à votre rythme.
                             </p>
 
                         </div>
@@ -672,11 +641,7 @@ export default function FreeAnalyzer() {
                         <button
                             type="button"
                             onClick={() =>
-                                document
-                                    .getElementById("analyzer")
-                                    ?.scrollIntoView({
-                                        behavior: "smooth"
-                                    })
+                                navigate(`/${lang}/register`)
                             }
                             className="
                                 bg-indigo-600
@@ -689,7 +654,7 @@ export default function FreeAnalyzer() {
                                 transition
                             "
                         >
-                            Analyser mes mots-clés gratuitement
+                            Créer mon compte gratuitement
                         </button>
 
                     </div>
@@ -706,12 +671,11 @@ export default function FreeAnalyzer() {
                     <div className="text-center mb-12">
 
                         <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-4">
-                            Questions fréquentes sur l'analyse de mots-clés
+                            Questions fréquentes sur Referencia SEO
                         </h2>
 
                         <p className="text-gray-600 text-lg">
-                            Retrouvez les réponses aux questions courantes
-                            sur les outils d'analyse SEO et le choix des mots-clés.
+                            Découvrez comment commencer simplement et présenter votre activité en ligne.
                         </p>
 
                     </div>
@@ -721,16 +685,11 @@ export default function FreeAnalyzer() {
                         <article className="bg-white rounded-2xl p-6 shadow-sm">
 
                             <h3 className="text-xl font-bold text-gray-900 mb-3">
-                                Comment analyser gratuitement des mots-clés ?
+                                Faut-il connaître le référencement pour utiliser Referencia SEO ?
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Avec ReferenciaSEO, saisissez simplement
-                                une expression dans l'analyseur et lancez
-                                votre recherche. Vous disposez de cinq
-                                analyses gratuites sans inscription pour
-                                commencer à découvrir les indicateurs SEO
-                                disponibles.
+                                Non. Referencia SEO a été pensé pour être accessible aux professionnels, même sans connaissances techniques. Vous pouvez commencer par créer votre compte et présenter votre entreprise.
                             </p>
 
                         </article>
@@ -738,14 +697,11 @@ export default function FreeAnalyzer() {
                         <article className="bg-white rounded-2xl p-6 shadow-sm">
 
                             <h3 className="text-xl font-bold text-gray-900 mb-3">
-                                Comment connaître le volume de recherche d'un mot-clé ?
+                                À quoi sert une fiche métier ?
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Un outil d'analyse de mots-clés peut fournir
-                                une estimation du volume de recherche.
-                                Cette donnée permet de comparer les expressions
-                                et d'orienter le choix des mots-clés à travailler.
+                                Votre fiche métier permet de présenter votre entreprise, vos services et vos coordonnées afin que les internautes puissent mieux découvrir votre activité.
                             </p>
 
                         </article>
@@ -753,15 +709,11 @@ export default function FreeAnalyzer() {
                         <article className="bg-white rounded-2xl p-6 shadow-sm">
 
                             <h3 className="text-xl font-bold text-gray-900 mb-3">
-                                Comment choisir les bons mots-clés pour son site ?
+                                Comment commencer avec Referencia SEO ?
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                Choisissez des expressions en rapport avec
-                                votre activité, les besoins de vos visiteurs
-                                et le contenu de vos pages. Prenez également
-                                en compte le volume de recherche et le niveau
-                                de concurrence lorsque ces données sont disponibles.
+                                C'est simple : créez votre compte, accédez à votre espace personnel et renseignez les informations de votre entreprise pour préparer votre présence en ligne.
                             </p>
 
                         </article>
@@ -769,14 +721,11 @@ export default function FreeAnalyzer() {
                         <article className="bg-white rounded-2xl p-6 shadow-sm">
 
                             <h3 className="text-xl font-bold text-gray-900 mb-3">
-                                Combien d'analyses gratuites propose ReferenciaSEO ?
+                                L'inscription est-elle compliquée ?
                             </h3>
 
                             <p className="text-gray-600 leading-relaxed">
-                                ReferenciaSEO propose cinq analyses SEO gratuites
-                                sans inscription. Après avoir utilisé ces essais,
-                                vous pouvez créer un compte pour découvrir
-                                les fonctionnalités de votre espace personnel.
+                                Non. L'inscription se fait en quelques étapes. Vous n'avez pas besoin de connaissances informatiques particulières pour commencer.
                             </p>
 
                         </article>
@@ -795,11 +744,11 @@ export default function FreeAnalyzer() {
                     <div className="text-center mb-14">
 
                         <h2 className="text-4xl md:text-5xl font-black mb-4">
-                            🚀 Passez à la version PRO
+                            Choisissez la formule adaptée à votre entreprise
                         </h2>
 
                         <p className="text-gray-500 text-lg">
-                            Débloquez toutes les fonctionnalités SEO avancées.
+                            Commencez gratuitement, puis accédez à davantage de fonctionnalités avec PRO.
                         </p>
 
                     </div>
@@ -813,11 +762,10 @@ export default function FreeAnalyzer() {
                             </h3>
 
                             <ul className="space-y-4 text-gray-600">
-                                <li>✅ 5 analyses SEO sans compte</li>
-                                <li>✅ Analyse de base</li>
-                                <li>✅ Création d’un compte gratuit ensuite</li>
-                                <li>❌ Annuaire SEO</li>
-                                <li>❌ Fonctions premium</li>
+                                <li>✅ Création d'un compte gratuit</li>
+                                <li>✅ Accès à votre espace personnel</li>
+                                <li>✅ Découverte de Referencia SEO</li>
+                                <li>✅ 5 analyses SEO gratuites sans inscription</li>
                             </ul>
 
                         </div>
@@ -838,11 +786,11 @@ export default function FreeAnalyzer() {
                             </h3>
 
                             <ul className="space-y-4">
-                                <li>✅ Analyses illimitées</li>
-                                <li>✅ Historique complet</li>
-                                <li>✅ Dashboard SEO</li>
-                                <li>✅ Annuaire SEO</li>
-                                <li>✅ IA SEO avancée</li>
+                                <li>✅ Jusqu'à 120 analyses SEO par mois</li>
+                                <li>✅ Historique complet et tableau de bord</li>
+                                <li>✅ Fiche métier dans l'annuaire professionnel</li>
+                                <li>✅ Outils SEO avancés</li>
+                                <li>✅ Fonctionnalités IA SEO</li>
                             </ul>
 
                             <button
@@ -887,12 +835,11 @@ export default function FreeAnalyzer() {
                 <div className="max-w-5xl mx-auto text-center">
 
                     <h2 className="text-4xl md:text-5xl font-black mb-6">
-                        Prêt à développer votre visibilité sur Google ?
+                        Et si vous donniez plus de visibilité à votre entreprise ?
                     </h2>
 
                     <p className="text-xl mb-10 text-indigo-100">
-                        Testez gratuitement notre analyseur SEO,
-                        puis créez votre compte pour aller plus loin.
+                        Rejoignez Referencia SEO en quelques instants. Créez votre compte et commencez à présenter votre activité en ligne, sans compétences techniques.
                     </p>
 
                     <div
@@ -919,7 +866,7 @@ export default function FreeAnalyzer() {
                                 font-bold
                             "
                         >
-                            🚀 Créer un compte
+                            🚀 Créer mon compte gratuitement
                         </button>
 
                         <button

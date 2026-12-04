@@ -1,5 +1,3 @@
-
-
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
@@ -18,12 +16,12 @@ export default function Home() {
                 <html lang={lang} />
 
                 <title>
-                    ReferenciaSEO | Outil SEO gratuit et annuaire professionnel
+                    Referencia SEO | Annuaire professionnel et visibilité en ligne
                 </title>
 
                 <meta
                     name="description"
-                    content="Analysez gratuitement vos mots-clés avec ReferenciaSEO. Découvrez leur potentiel, étudiez la concurrence et trouvez des opportunités pour améliorer votre référencement sur Google."
+                    content="Développez la visibilité de votre entreprise avec Referencia SEO. Présentez vos services dans notre annuaire professionnel et utilisez nos outils SEO pour améliorer votre présence en ligne."
                 />
 
                 <meta name="robots" content="index, follow" />
@@ -32,44 +30,54 @@ export default function Home() {
 
                 <meta
                     property="og:title"
-                    content="Analyse de mots-clés gratuite | ReferenciaSEO"
+                    content="Annuaire professionnel et visibilité en ligne | Referencia SEO"
                 />
 
                 <meta
                     property="og:description"
-                    content="Testez notre outil SEO gratuit pour analyser vos mots-clés, étudier la concurrence et développer votre visibilité sur Google."
+                    content="Présentez votre entreprise dans notre annuaire professionnel et découvrez nos outils SEO pour développer votre visibilité en ligne."
                 />
 
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content={canonicalUrl} />
                 <meta property="og:site_name" content="ReferenciaSEO" />
-
             </Helmet>
 
-            {/* HERO : OUTIL SEO */}
+            {/* HERO : VISIBILITÉ DES ENTREPRISES */}
             <section className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-24 px-6 text-center">
 
                 <div className="max-w-5xl mx-auto">
 
                     <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                        🚀 Analyse de mots-clés gratuite : trouvez les meilleures opportunités SEO
+                        🚀 Faites connaître votre entreprise et développez votre visibilité en ligne.
                     </h1>
 
                     <p className="max-w-3xl mx-auto text-xl text-indigo-100 mb-10">
-                        Découvrez des mots-clés pertinents, analysez la concurrence
-                        et identifiez des opportunités SEO pour développer votre
-                        visibilité sur Google et attirer de nouveaux clients.
+                        Présentez votre entreprise dans notre annuaire professionnel,
+                        faites découvrir vos services à de nouveaux clients et développez
+                        votre présence sur Internet grâce aux outils SEO de Referencia SEO.
                     </p>
 
-                    <button
-                        onClick={() => navigate(`/${lang}/free-analyzer`)}
-                        className="bg-black text-white px-8 py-4 rounded-xl text-lg font-semibold hover:scale-105 transition"
-                    >
-                        🚀 Tester gratuitement
-                    </button>
+                    <div className="flex flex-col sm:flex-row justify-center gap-4">
+
+                        <Link
+                            to={`/${lang}/referencer-mon-entreprise`}
+                            className="bg-black text-white px-8 py-4 rounded-xl text-lg font-semibold hover:scale-105 transition text-center"
+                        >
+                            🚀 Référencer mon entreprise
+                        </Link>
+
+                        <Link
+                            to={`/${lang}/free-analyzer`}
+                            className="bg-white text-indigo-700 px-8 py-4 rounded-xl text-lg font-semibold hover:scale-105 transition text-center"
+                        >
+                            🔎 Tester gratuitement
+                        </Link>
+
+                    </div>
 
                     <p className="mt-6 text-indigo-200">
-                        🎁 5 analyses SEO gratuites pour commencer
+                        🎁 5 recherches gratuites pour découvrir nos outils SEO
                     </p>
 
                 </div>
@@ -171,8 +179,7 @@ export default function Home() {
 
                 </div>
             </section>
-
-            {/* NOUVELLE SECTION : ANALYSE DE MOTS-CLÉS */}
+            {/* ANALYSE DE MOTS-CLÉS */}
             <section className="bg-white py-20 px-6">
 
                 <div className="max-w-5xl mx-auto">
@@ -265,7 +272,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* RÉFÉRENCEMENT DES ENTREPRISES ET COMMERCES */}
+            {/* ANNUAIRE PROFESSIONNEL */}
             <section className="bg-indigo-50 py-20 px-6">
 
                 <div className="max-w-6xl mx-auto">
@@ -293,9 +300,11 @@ export default function Home() {
 
                         <div className="bg-white p-7 rounded-2xl shadow-sm">
                             <div className="text-3xl mb-4">🏪</div>
+
                             <h3 className="text-xl font-bold mb-3">
                                 Présentez votre activité
                             </h3>
+
                             <p className="text-gray-600">
                                 Mettez en avant votre entreprise, vos services
                                 et votre savoir-faire dans notre annuaire professionnel.
@@ -304,9 +313,11 @@ export default function Home() {
 
                         <div className="bg-white p-7 rounded-2xl shadow-sm">
                             <div className="text-3xl mb-4">📍</div>
+
                             <h3 className="text-xl font-bold mb-3">
                                 Valorisez votre présence locale
                             </h3>
+
                             <p className="text-gray-600">
                                 Aidez les internautes à découvrir votre activité
                                 et à trouver les informations utiles sur votre entreprise.
@@ -315,9 +326,11 @@ export default function Home() {
 
                         <div className="bg-white p-7 rounded-2xl shadow-sm">
                             <div className="text-3xl mb-4">📣</div>
+
                             <h3 className="text-xl font-bold mb-3">
                                 Faites connaître vos services
                             </h3>
+
                             <p className="text-gray-600">
                                 Présentez clairement vos prestations pour faciliter
                                 la découverte de votre entreprise par de futurs clients.
