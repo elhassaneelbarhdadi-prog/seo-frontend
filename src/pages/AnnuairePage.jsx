@@ -1221,66 +1221,8 @@ export default function AnnuairePage() {
                 </section>
 
                 {/* =================================================
-                   PAGES SEO LOCALES
-                ================================================= */}
-
-                {seoPages.length > 0 && (
-                    <section className="mt-12">
-                        <div className="mb-6">
-                            <h2 className="text-2xl font-bold">
-                                🔎 Pages SEO locales
-                            </h2>
-
-                            <p className="text-gray-500 mt-2">
-                                Explorez les pages dédiées
-                                aux différentes activités
-                                et villes.
-                            </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {seoPages.map(
-                                (page, i) => {
-                                    if (
-                                        !page?.slug
-                                    ) {
-                                        return null;
-                                    }
-
-                                    return (
-                                        <Link
-                                            key={
-                                                page.slug ||
-                                                i
-                                            }
-                                            to={`/${lang}/annuaire/${page.slug}`}
-                                            className="block bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-indigo-200 transition"
-                                        >
-                                            <h3 className="font-semibold text-indigo-700">
-                                                {capitalize(
-                                                    page.keyword
-                                                )}{" "}
-                                                à{" "}
-                                                {capitalize(
-                                                    page.city
-                                                )}
-                                            </h3>
-
-                                            <p className="text-sm text-gray-500 mt-1">
-                                                Voir la page SEO locale →
-                                            </p>
-                                        </Link>
-                                    );
-                                }
-                            )}
-                        </div>
-                    </section>
-                )}
-
-                {/* =================================================
-                   CTA
-                ================================================= */}
-
+   CTA
+================================================= */}
                 <div className="bg-indigo-50 p-8 rounded-2xl mt-12 text-center">
                     <h2 className="text-2xl font-bold mb-3">
                         🚀 Développez votre visibilité sur Google
@@ -1408,35 +1350,37 @@ export default function AnnuairePage() {
     const relatedSeoPages =
         seoPages
             .filter((page) => {
-                if (!page?.slug) {
+                if (!page?.slug || page.slug === slug) {
                     return false;
                 }
 
-                if (
-                    page.slug === slug
-                ) {
+                const sameCity =
+                    normalizeCity(page.city || "") ===
+                    normalizeCity(city);
+
+                if (!sameCity) {
                     return false;
                 }
 
-                return (
-                    normalizeCity(
-                        page.city || ""
-                    ) ===
-                    normalizeCity(
-                        city
-                    )
-                );
+                return profiles.some((profile) => {
+                    const sameKeyword =
+                        cleanKeyword(profile.keyword || "") ===
+                        cleanKeyword(page.keyword || "");
+
+                    const sameProfileCity =
+                        normalizeCity(profile.city || "") ===
+                        normalizeCity(page.city || "");
+
+                    return sameKeyword && sameProfileCity;
+                });
             })
             .filter(
                 (page, index, array) =>
                     array.findIndex(
-                        (item) =>
-                            item.slug ===
-                            page.slug
+                        (item) => item.slug === page.slug
                     ) === index
             )
             .slice(0, 6);
-
     /* =========================================================
        JSON-LD
     ========================================================= */
