@@ -295,11 +295,16 @@ export default function FreeAnalyzer() {
                 >
 
                     <h2 className="text-3xl font-black text-center mb-3">
-                        Vous souhaitez aussi découvrir le potentiel de votre référencement ?
+                        <h2 className="text-3xl font-black text-center mb-3">
+                            Vous cherchez une niche porteuse pour votre produit ?
+                        </h2>
                     </h2>
 
                     <p className="text-center text-gray-500 mb-8">
-                        L'analyseur SEO est à votre disposition si vous souhaitez approfondir un sujet. Vous pouvez simplement saisir une activité ou un service pour consulter les données disponibles.
+                        Découvrez des idées de niches, explorez les mots-clés recherchés
+                        par les internautes et identifiez des opportunités pour votre
+                        boutique en ligne ou votre projet e-commerce.
+                        Saisissez un produit ou une idée pour commencer votre recherche.
                     </p>
 
                     <form onSubmit={handleAnalyze}>
@@ -320,7 +325,7 @@ export default function FreeAnalyzer() {
                                 onChange={(e) =>
                                     setKeyword(e.target.value)
                                 }
-                                placeholder="Ex. : plombier à Paris"
+                                placeholder="Ex. : gourde isotherme"
                                 maxLength={150}
                                 disabled={loading}
                                 className="
